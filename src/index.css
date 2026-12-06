@@ -6,7 +6,7 @@
   html {
     scroll-behavior: smooth;
     background-color: #f8f5e6;
-    color: #162336;
+    color: #1d2d3d;
     font-family: 'Inter Variable', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     font-optical-sizing: auto;
@@ -18,7 +18,7 @@
   body {
     font-family: 'Inter Variable', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     background-color: #f8f5e6;
-    color: #162336;
+    color: #1d2d3d;
     font-weight: 400;
     line-height: 1.65;
     letter-spacing: -0.008em;
@@ -34,7 +34,7 @@
   h2 {
     font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Inter Variable', 'Inter', system-ui, sans-serif;
     letter-spacing: -0.028em;
-    line-height: 1.15;
+    line-height: 1.14;
   }
 
   h3,
@@ -57,54 +57,80 @@
 }
 
 @layer utilities {
-  /* Exact GenZ Studio gradient: Electric Blue -> Cyan -> Turquoise -> Lavender/Purple -> Pink */
+  /* Exact 6-stop gradient sampled directly from the GENZ STUDIO logo wordmark */
+  .bg-logo-gradient {
+    background-image: linear-gradient(
+      100deg,
+      #0263ff 0%,
+      #00a8ff 22%,
+      #00e4f1 42%,
+      #12fbdd 58%,
+      #d6b4e8 78%,
+      #ffb4df 100%
+    );
+  }
+
+  /* Rich interactive button gradient using the exact logo hue family with white-text contrast */
   .bg-brand-gradient {
     background-image: linear-gradient(
-      110deg,
+      105deg,
       #0263ff 0%,
-      #00a8ff 24%,
-      #00e4f1 44%,
-      #00f8e0 56%,
-      #a855f7 78%,
-      #ff6ec7 94%,
-      #d11e7b 100%
+      #0099f7 26%,
+      #00c4d6 50%,
+      #9b51e0 76%,
+      #c81d77 100%
     );
   }
 
-  /* High-contrast gradient tuned for text on light cream backgrounds */
+  /* Exact logo wordmark gradient for text placed on #1D2D3D deep navy surfaces/pills */
+  .text-logo-gradient {
+    background-image: linear-gradient(
+      100deg,
+      #0263ff 0%,
+      #00b8ff 20%,
+      #00e4f1 40%,
+      #12fbdd 58%,
+      #e0bdf0 78%,
+      #ffb4df 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* High-contrast logo gradient tuned for text directly on #F8F5E6 cream surfaces */
   .text-brand-gradient {
     background-image: linear-gradient(
-      105deg,
+      102deg,
       #0263ff 0%,
-      #0095eb 28%,
-      #00b8c9 50%,
-      #8b5cf6 74%,
-      #d11e7b 100%
+      #008eed 28%,
+      #00b2c4 50%,
+      #8b46df 75%,
+      #c81d77 100%
     );
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
-  /* Vibrant gradient tuned for text on deep navy backgrounds */
+  /* Alias for light gradient text on deep navy sections */
   .text-brand-gradient-light {
     background-image: linear-gradient(
-      105deg,
-      #3894ff 0%,
-      #00e4f1 34%,
-      #22f7df 54%,
-      #c8a2ff 78%,
-      #ff8ad4 100%
+      100deg,
+      #2b84ff 0%,
+      #00e4f1 32%,
+      #12fbdd 54%,
+      #e2c0f2 78%,
+      #ffb4df 100%
     );
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
-  .border-brand-gradient {
-    border: 1.5px solid transparent;
-    background-origin: border-box;
-    background-clip: padding-box, border-box;
+  /* Gradient border card / pill wrapper */
+  .ring-logo-gradient {
+    position: relative;
   }
 
   .font-wordmark {
@@ -112,16 +138,37 @@
     letter-spacing: -0.028em;
   }
 
-  .eyebrow-label {
-    font-family: 'Inter Variable', 'Inter', system-ui, sans-serif;
-    font-size: 0.72rem;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+  .agency-photo {
+    filter: contrast(1.03) saturate(0.94);
   }
 }
 
-/* Custom subtle scrollbar matching cream & navy theme */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 34s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Custom subtle scrollbar matching #F8F5E6 cream & #1D2D3D logo navy */
 ::-webkit-scrollbar {
   width: 10px;
 }

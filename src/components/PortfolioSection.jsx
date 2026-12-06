@@ -11,6 +11,8 @@ import {
   Check,
 } from 'lucide-react';
 import { PORTFOLIO_CATEGORIES, PORTFOLIO_PROJECTS } from '../data/portfolioData';
+import { BrandEyebrow } from './BrandMark';
+import { VIEWPORT_ONCE, fadeUp } from '../utils/motionVariants';
 
 export default function PortfolioSection({ onSelectService }) {
   const [activeCategory, setActiveCategory] = useState('All Projects');
@@ -75,24 +77,38 @@ export default function PortfolioSection({ onSelectService }) {
   return (
     <section
       id="portfolio"
-      className="relative overflow-hidden bg-[#121E2F] py-20 sm:py-24 lg:py-28 text-[#F8F5E6]"
+      className="relative overflow-hidden bg-[#1D2D3D] py-20 sm:py-24 lg:py-28 text-[#F8F5E6]"
     >
+      <div
+        className="pointer-events-none absolute top-16 left-0 h-80 w-80 rounded-full opacity-20 blur-3xl"
+        style={{ background: 'radial-gradient(circle, #0263FF, transparent 70%)' }}
+      />
+      <div
+        className="pointer-events-none absolute bottom-16 right-0 h-80 w-80 rounded-full opacity-20 blur-3xl"
+        style={{ background: 'radial-gradient(circle, #FFB4DF, transparent 70%)' }}
+      />
+
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        {/* Editorial Split Header */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-white/10 pb-8">
+        {/* Header */}
+        <motion.div
+          variants={fadeUp}
+          initial="hidden"
+          whileInView="visible"
+          viewport={VIEWPORT_ONCE}
+          className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#F8F5E6]/12 pb-8"
+        >
           <div className="max-w-2xl">
-            <p className="tabular-nums text-xs font-semibold uppercase tracking-[0.16em] text-[#00E4F1]">
-              05 / Our Creative Portfolio
-            </p>
-            <h2 className="mt-3 font-wordmark text-3xl sm:text-4xl lg:text-[2.55rem] font-bold leading-[1.13] tracking-[-0.028em] text-[#F8F5E6]">
-              Concept Showcase &amp; Design Mockups
+            <BrandEyebrow primary="05 • CREATIVE" accent="PORTFOLIO" dark />
+            <h2 className="mt-4 font-wordmark text-3xl sm:text-4xl lg:text-[2.55rem] font-bold leading-[1.13] tracking-[-0.028em] text-[#F8F5E6]">
+              Concept Showcase &amp;{' '}
+              <span className="text-logo-gradient">Design Mockups</span>
             </h2>
           </div>
-          <p className="max-w-md text-[15px] font-normal leading-[1.7] text-[#F8F5E6]/70">
+          <p className="max-w-md text-[15px] font-normal leading-[1.7] text-[#F8F5E6]/75">
             Curated studio concept projects across web, branding, social media, video, and
             digital campaigns—clearly labeled as sample concepts.
           </p>
-        </div>
+        </motion.div>
 
         {/* Category Filter Tabs */}
         <div
@@ -109,13 +125,20 @@ export default function PortfolioSection({ onSelectService }) {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(category)}
-                className={`shrink-0 min-h-[38px] rounded-full px-4 py-2 text-[13px] transition-all duration-200 ${
+                className={`relative shrink-0 min-h-[40px] rounded-full px-4 py-2 text-[13px] transition-colors duration-200 ${
                   isActive
-                    ? 'bg-[#F8F5E6] font-semibold text-[#121E2F]'
-                    : 'border border-white/12 bg-[#0B1422]/60 font-medium text-[#F8F5E6]/75 hover:border-white/30 hover:text-white'
+                    ? 'font-semibold text-[#1D2D3D]'
+                    : 'border border-[#F8F5E6]/15 bg-[#152230] font-medium text-[#F8F5E6]/80 hover:border-[#00E4F1]/45 hover:text-white'
                 }`}
               >
-                {category}
+                {isActive && (
+                  <motion.span
+                    layoutId="portfolio-filter-pill"
+                    transition={{ type: 'spring', stiffness: 360, damping: 30 }}
+                    className="absolute inset-0 rounded-full bg-logo-gradient shadow-glow"
+                  />
+                )}
+                <span className="relative z-10">{category}</span>
               </button>
             );
           })}
@@ -142,52 +165,50 @@ export default function PortfolioSection({ onSelectService }) {
                     setSelectedProject(project);
                   }
                 }}
-                className="group cursor-pointer overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0B1422] transition-all duration-300 hover:-translate-y-1 hover:border-white/25 focus:outline-none focus:ring-2 focus:ring-[#00E4F1]"
+                className="group cursor-pointer overflow-hidden rounded-2xl border border-[#F8F5E6]/10 bg-[#152230] transition-all duration-300 hover:-translate-y-1 hover:border-[#00E4F1]/35 focus:outline-none focus:ring-2 focus:ring-[#00E4F1]"
               >
-                {/* Edge-to-Edge Project Mockup Image */}
-                <div className="relative aspect-[16/10] overflow-hidden bg-[#0F1A29]">
+                <div className="relative aspect-[16/10] overflow-hidden bg-[#152230]">
                   <img
                     src={project.imageUrl}
                     alt={project.title}
                     loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="agency-photo h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0B1422]/70 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#152230]/85 via-transparent to-transparent" />
 
                   <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 pointer-events-none">
                     {project.isSampleConcept && (
-                      <span className="rounded-full bg-[#0B1422]/85 backdrop-blur-md border border-white/15 px-3 py-1 text-[10.5px] font-medium uppercase tracking-[0.08em] text-[#00E4F1]">
+                      <span className="rounded-full bg-[#1D2D3D]/90 backdrop-blur-md border border-[#12FBDD]/35 px-3 py-1 text-[10.5px] font-semibold uppercase tracking-[0.08em] text-[#12FBDD]">
                         {project.badge}
                       </span>
                     )}
-                    <span className="ml-auto rounded-full bg-[#F8F5E6]/95 px-3 py-1 text-[10.5px] font-medium text-[#121E2F]">
+                    <span className="ml-auto rounded-full bg-[#F8F5E6]/95 px-3 py-1 text-[10.5px] font-semibold text-[#1D2D3D]">
                       {project.category}
                     </span>
                   </div>
 
-                  <div className="absolute bottom-3.5 right-4 flex items-center gap-1.5 rounded-full bg-[#0B1422]/85 backdrop-blur-sm border border-white/15 px-3 py-1.5 text-xs font-medium text-white opacity-90 sm:opacity-0 transition-opacity duration-200 sm:group-hover:opacity-100">
-                    <Maximize2 className="h-3.5 w-3.5 text-[#00E4F1]" />
-                    <span>View Case</span>
+                  <div className="absolute bottom-3.5 right-4 flex items-center gap-1.5 rounded-full bg-[#1D2D3D]/90 backdrop-blur-sm border border-[#F8F5E6]/18 px-3 py-1.5 text-xs font-medium text-[#F8F5E6] opacity-90 sm:opacity-0 transition-opacity duration-200 sm:group-hover:opacity-100">
+                    <Maximize2 className="h-3.5 w-3.5 text-[#12FBDD]" />
+                    <span>Preview</span>
                   </div>
                 </div>
 
-                {/* Details Footer */}
                 <div className="p-6 sm:p-7">
                   <div className="flex items-start justify-between gap-4">
                     <div>
-                      <p className="text-[11px] font-medium uppercase tracking-[0.1em] text-[#00E4F1]">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#00E4F1]">
                         {project.industry}
                       </p>
-                      <h3 className="mt-1 font-wordmark text-[1.22rem] font-semibold tracking-[-0.02em] text-[#F8F5E6] group-hover:text-white">
+                      <h3 className="mt-1 font-wordmark text-[1.22rem] font-semibold tracking-[-0.02em] text-[#F8F5E6] group-hover:text-[#12FBDD] transition-colors">
                         {project.title}
                       </h3>
                     </div>
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/12 text-[#F8F5E6]/75 transition-all duration-200 group-hover:bg-[#F8F5E6] group-hover:text-[#121E2F]">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#F8F5E6]/15 text-[#F8F5E6]/80 transition-all duration-200 group-hover:bg-logo-gradient group-hover:text-[#1D2D3D] group-hover:border-transparent">
                       <ArrowUpRight className="h-4 w-4" />
                     </span>
                   </div>
 
-                  <p className="mt-2 text-[14.5px] font-normal leading-[1.68] text-[#F8F5E6]/70">
+                  <p className="mt-2 text-[14.5px] font-normal leading-[1.68] text-[#F8F5E6]/75">
                     {project.tagline}
                   </p>
 
@@ -195,7 +216,7 @@ export default function PortfolioSection({ onSelectService }) {
                     {project.deliverables.slice(0, 3).map((item) => (
                       <span
                         key={item}
-                        className="rounded-full border border-white/[0.08] bg-[#152235] px-3 py-1 text-[11.5px] font-normal text-[#F8F5E6]/80"
+                        className="rounded-full border border-[#F8F5E6]/12 bg-[#1D2D3D] px-3 py-1 text-[11.5px] font-normal text-[#F8F5E6]/85"
                       >
                         {item}
                       </span>
@@ -215,7 +236,7 @@ export default function PortfolioSection({ onSelectService }) {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-[#080F1A]/85 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-[#152230]/85 backdrop-blur-sm p-3 sm:p-6 overflow-y-auto"
             onClick={() => setSelectedProject(null)}
             role="dialog"
             aria-modal="true"
@@ -227,7 +248,7 @@ export default function PortfolioSection({ onSelectService }) {
               exit={{ opacity: 0, scale: 0.96, y: 12 }}
               transition={{ duration: 0.22 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative my-auto w-full max-w-3xl overflow-hidden rounded-2xl border border-white/15 bg-[#121E2F] text-[#F8F5E6] shadow-editorial"
+              className="relative my-auto w-full max-w-3xl overflow-hidden rounded-2xl border border-[#F8F5E6]/15 bg-[#1D2D3D] text-[#F8F5E6] shadow-editorial"
             >
               <div className="absolute right-4 top-4 z-20 flex items-center gap-2">
                 {filteredProjects.length > 1 && (
@@ -235,7 +256,7 @@ export default function PortfolioSection({ onSelectService }) {
                     <button
                       type="button"
                       onClick={() => navigateLightbox(-1)}
-                      className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0B1422]/90 text-[#F8F5E6] border border-white/15 hover:border-white/40"
+                      className="flex h-9 w-9 items-center justify-center rounded-full bg-[#152230]/90 text-[#F8F5E6] border border-[#F8F5E6]/20 hover:border-[#00E4F1]"
                       aria-label="Previous project"
                     >
                       <ChevronLeft className="h-4 w-4" />
@@ -243,7 +264,7 @@ export default function PortfolioSection({ onSelectService }) {
                     <button
                       type="button"
                       onClick={() => navigateLightbox(1)}
-                      className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0B1422]/90 text-[#F8F5E6] border border-white/15 hover:border-white/40"
+                      className="flex h-9 w-9 items-center justify-center rounded-full bg-[#152230]/90 text-[#F8F5E6] border border-[#F8F5E6]/20 hover:border-[#00E4F1]"
                       aria-label="Next project"
                     >
                       <ChevronRight className="h-4 w-4" />
@@ -253,14 +274,14 @@ export default function PortfolioSection({ onSelectService }) {
                 <button
                   type="button"
                   onClick={() => setSelectedProject(null)}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#0B1422]/90 text-[#F8F5E6] border border-white/15 hover:bg-white hover:text-[#121E2F]"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#152230]/90 text-[#F8F5E6] border border-[#F8F5E6]/20 hover:bg-logo-gradient hover:text-[#1D2D3D]"
                   aria-label="Close project preview"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
 
-              <div className="relative aspect-[16/9] max-h-[380px] w-full overflow-hidden bg-[#0B1422]">
+              <div className="relative aspect-[16/9] max-h-[380px] w-full overflow-hidden bg-[#152230]">
                 <img
                   src={selectedProject.imageUrl}
                   alt={selectedProject.title}
@@ -271,14 +292,14 @@ export default function PortfolioSection({ onSelectService }) {
               <div className="p-6 sm:p-8">
                 <div className="flex flex-wrap items-center gap-2">
                   {selectedProject.isSampleConcept && (
-                    <span className="rounded-full bg-[#0B1422] border border-[#00E4F1]/35 px-3 py-1 text-[11px] font-medium uppercase tracking-[0.08em] text-[#00E4F1]">
+                    <span className="rounded-full bg-[#152230] border border-[#12FBDD]/40 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-[#12FBDD]">
                       {selectedProject.badge}
                     </span>
                   )}
-                  <span className="rounded-full bg-[#0B1422] border border-white/12 px-3 py-1 text-xs font-medium text-[#F8F5E6]/85">
+                  <span className="rounded-full bg-[#152230] border border-[#F8F5E6]/15 px-3 py-1 text-xs font-medium text-[#F8F5E6]/90">
                     {selectedProject.category}
                   </span>
-                  <span className="rounded-full bg-[#0B1422] border border-white/12 px-3 py-1 text-xs font-medium text-[#F8F5E6]/70">
+                  <span className="rounded-full bg-[#152230] border border-[#F8F5E6]/15 px-3 py-1 text-xs font-medium text-[#FFB4DF]">
                     {selectedProject.industry}
                   </span>
                 </div>
@@ -286,30 +307,30 @@ export default function PortfolioSection({ onSelectService }) {
                 <h3 className="mt-4 font-wordmark text-2xl sm:text-3xl font-bold tracking-[-0.025em] text-[#F8F5E6]">
                   {selectedProject.title}
                 </h3>
-                <p className="mt-3 text-[15px] font-normal leading-[1.7] text-[#F8F5E6]/75">
+                <p className="mt-3 text-[15px] font-normal leading-[1.7] text-[#F8F5E6]/80">
                   {selectedProject.description}
                 </p>
 
                 <div className="mt-5 flex flex-wrap items-center gap-2">
-                  <span className="text-xs font-medium text-[#F8F5E6]/55 mr-1">Palette:</span>
+                  <span className="text-xs font-medium text-[#F8F5E6]/60 mr-1">Palette:</span>
                   {selectedProject.palette.map((hex) => (
                     <button
                       key={hex}
                       type="button"
                       onClick={() => handleCopyHex(hex)}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-white/12 bg-[#0B1422] px-2.5 py-1 text-xs font-medium text-[#F8F5E6]/90 hover:border-white/35"
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#F8F5E6]/15 bg-[#152230] px-2.5 py-1 text-xs font-medium text-[#F8F5E6]/90 hover:border-[#00E4F1]"
                     >
                       <span
                         className="h-3 w-3 rounded-full ring-1 ring-white/25"
                         style={{ backgroundColor: hex }}
                       />
                       <span>{copiedHex === hex ? 'Copied' : hex}</span>
-                      {copiedHex === hex && <Check className="h-3 w-3 text-[#00E4F1]" />}
+                      {copiedHex === hex && <Check className="h-3 w-3 text-[#12FBDD]" />}
                     </button>
                   ))}
                 </div>
 
-                <div className="mt-6 grid gap-6 sm:grid-cols-2 border-t border-white/10 pt-6">
+                <div className="mt-6 grid gap-6 sm:grid-cols-2 border-t border-[#F8F5E6]/12 pt-6">
                   <div>
                     <h4 className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#00E4F1]">
                       <Layers className="h-4 w-4" />
@@ -317,8 +338,8 @@ export default function PortfolioSection({ onSelectService }) {
                     </h4>
                     <ul className="mt-3 space-y-2">
                       {selectedProject.deliverables.map((d) => (
-                        <li key={d} className="flex items-center gap-2 text-sm text-[#F8F5E6]/80">
-                          <CheckCircle2 className="h-4 w-4 text-[#00E4F1] shrink-0" />
+                        <li key={d} className="flex items-center gap-2 text-sm text-[#F8F5E6]/85">
+                          <CheckCircle2 className="h-4 w-4 text-[#12FBDD] shrink-0" />
                           <span>{d}</span>
                         </li>
                       ))}
@@ -326,13 +347,13 @@ export default function PortfolioSection({ onSelectService }) {
                   </div>
 
                   <div>
-                    <h4 className="text-xs font-semibold uppercase tracking-[0.1em] text-[#F8F5E6]/70">
+                    <h4 className="text-xs font-semibold uppercase tracking-[0.1em] text-[#FFB4DF]">
                       Concept Highlights
                     </h4>
                     <ul className="mt-3 space-y-2">
                       {selectedProject.highlights.map((h) => (
-                        <li key={h} className="flex items-center gap-2 text-sm text-[#F8F5E6]/80">
-                          <span className="h-1.5 w-1.5 rounded-full bg-[#00E4F1] shrink-0" />
+                        <li key={h} className="flex items-center gap-2 text-sm text-[#F8F5E6]/85">
+                          <span className="h-1.5 w-1.5 rounded-full bg-logo-gradient shrink-0" />
                           <span>{h}</span>
                         </li>
                       ))}
@@ -340,17 +361,17 @@ export default function PortfolioSection({ onSelectService }) {
                   </div>
                 </div>
 
-                <div className="mt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-white/10 pt-5">
-                  <p className="text-xs text-[#F8F5E6]/55">
+                <div className="mt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[#F8F5E6]/12 pt-5">
+                  <p className="text-xs text-[#F8F5E6]/60">
                     Sample concept created by GenZ Studio to demonstrate capabilities.
                   </p>
                   <button
                     type="button"
                     onClick={() => handleRequestSimilar(selectedProject.serviceMatch)}
-                    className="inline-flex items-center justify-center gap-2 rounded-full bg-[#F8F5E6] px-6 py-3 text-sm font-semibold text-[#121E2F] transition-colors hover:bg-[#00E4F1] hover:text-[#0B1422]"
+                    className="inline-flex items-center justify-center gap-2 rounded-full bg-logo-gradient px-6 py-3 text-sm font-semibold text-[#1D2D3D] shadow-glow transition-transform hover:-translate-y-0.5"
                   >
                     <span>Enquire About {selectedProject.serviceMatch}</span>
-                    <ArrowUpRight className="h-4 w-4" />
+                    <ArrowUpRight className="h-4 w-4 stroke-[2.5]" />
                   </button>
                 </div>
               </div>

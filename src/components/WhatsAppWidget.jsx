@@ -71,7 +71,7 @@ export default function WhatsAppWidget() {
             className="w-[calc(100vw-2rem)] max-w-[350px] overflow-hidden rounded-3xl border border-[#1D2D3D]/15 bg-[#FDFBF3] text-[#162336] shadow-editorial"
           >
             {/* Header */}
-            <div className="flex items-center justify-between bg-[#162336] px-4 py-3.5 text-[#F8F5E6]">
+            <div className="flex items-center justify-between bg-[#1D2D3D] px-4 py-3.5 text-[#F8F5E6]">
               <div className="flex items-center gap-2.5">
                 <GenZLogoMark size="xs" />
                 <div>
@@ -188,10 +188,19 @@ export default function WhatsAppWidget() {
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
           aria-label="Open WhatsApp quick chat"
-          className="group relative flex items-center gap-2.5 rounded-full bg-[#162336] p-1.5 pr-4 text-[#F8F5E6] shadow-editorial ring-1 ring-[#F8F5E6]/20 transition-all duration-300 hover:shadow-glow"
+          className="group relative flex items-center gap-2.5 rounded-full bg-[#1D2D3D] p-1.5 pr-4 text-[#F8F5E6] shadow-editorial ring-1 ring-[#F8F5E6]/20 transition-all duration-300 hover:shadow-glow"
         >
-          <span className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-gradient text-white">
-            {open ? <X className="h-5 w-5" /> : <MessageCircle className="h-5 w-5" />}
+          <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-logo-gradient text-[#1D2D3D]">
+            {!open && (
+              <motion.span
+                animate={{ scale: [1, 1.35, 1], opacity: [0.5, 0, 0.5] }}
+                transition={{ duration: 2.8, repeat: Infinity, ease: 'easeInOut' }}
+                className="absolute inset-0 rounded-full bg-[#00E4F1]/55"
+              />
+            )}
+            <span className="relative z-10">
+              {open ? <X className="h-5 w-5 stroke-[2.2]" /> : <MessageCircle className="h-5 w-5 stroke-[2.2]" />}
+            </span>
           </span>
           <span className="text-xs sm:text-sm font-bold tracking-wide">
             WhatsApp Us

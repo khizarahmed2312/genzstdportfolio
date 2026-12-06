@@ -10,6 +10,9 @@
   whatsappLink: 'https://wa.me/923239705414',
   instagramHandle: '@genzmarketingstudio',
   instagramLink: 'https://www.instagram.com/genzmarketingstudio',
+  facebookLabel: 'GenZ Studio',
+  facebookLink:
+    'https://www.facebook.com/profile.php?id=61597100796525&rdid=R9HKcHSVr6xcgez2&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1GCf1oKVjp%2F#',
   location: 'Online Digital Solutions Agency',
   logoSrc: '/genz-studio-logo.jpeg',
 };
