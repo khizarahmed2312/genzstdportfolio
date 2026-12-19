@@ -13,7 +13,7 @@ import ProcessSection from './components/ProcessSection';
 import WhyChooseSection from './components/WhyChooseSection';
 import ContactSection from './components/ContactSection';
 import Footer from './components/Footer';
-import WhatsAppWidget from './components/WhatsAppWidget';
+import ScrollToTop from './components/ScrollToTop';
 
 export default function App() {
   const [selectedService, setSelectedService] = useState('Web Development');
@@ -36,7 +36,7 @@ export default function App() {
           <ContactSection preselectedService={selectedService} />
         </main>
         <Footer />
-        <WhatsAppWidget />
+        <ScrollToTop />
       </div>
     </MotionConfig>
   );

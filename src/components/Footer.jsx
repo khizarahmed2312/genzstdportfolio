@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, MessageCircle, Instagram, MapPin, ArrowUpRight } from 'lucide-react';
+import { Mail, Instagram, MapPin, ArrowUpRight } from 'lucide-react';
 import { BRAND, NAV_LINKS, SERVICES_ITEMS } from '../data/agencyData';
 import { GenZLogoMark, FacebookIcon } from './BrandMark';
 
@@ -51,15 +51,6 @@ export default function Footer() {
                 className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F8F5E6]/15 bg-[#1D2D3D] text-[#F8F5E6] transition-all hover:bg-logo-gradient hover:text-[#1D2D3D] hover:border-transparent"
               >
                 <FacebookIcon className="h-4 w-4" />
-              </a>
-              <a
-                href={BRAND.whatsappLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GenZ Studio WhatsApp"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F8F5E6]/15 bg-[#1D2D3D] text-[#F8F5E6] transition-all hover:bg-logo-gradient hover:text-[#1D2D3D] hover:border-transparent"
-              >
-                <MessageCircle className="h-4 w-4" />
               </a>
               <a
                 href={BRAND.emailLink}
@@ -122,17 +113,6 @@ export default function Footer() {
                 >
                   <Mail className="h-4 w-4 text-[#00E4F1] shrink-0" />
                   <span className="break-all">{BRAND.email}</span>
-                </a>
-              </li>
-              <li>
-                <a
-                  href={BRAND.whatsappLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="tabular-nums inline-flex items-center gap-2 hover:text-[#12FBDD] transition-colors"
-                >
-                  <MessageCircle className="h-4 w-4 text-[#12FBDD] shrink-0" />
-                  <span>{BRAND.whatsappDisplay}</span>
                 </a>
               </li>
               <li>

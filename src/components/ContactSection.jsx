@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import {
   Mail,
-  MessageCircle,
   Instagram,
   MapPin,
   Send,
@@ -79,7 +78,7 @@ export default function ContactSection({ preselectedService }) {
       setStatus('error');
       setServerError(
         err?.message ||
-          'Something went wrong while sending your enquiry. Please contact us via WhatsApp or email directly.'
+          'Something went wrong while sending your enquiry. Please email us directly or reach out via Instagram or Facebook.'
       );
     }
   };
@@ -91,9 +90,9 @@ export default function ContactSection({ preselectedService }) {
       case 'formsubmit_email':
         return `Your enquiry has been dispatched to ${BRAND.email}. (If this is your first submission from a new domain, check ${BRAND.email} once to confirm FormSubmit activation.)`;
       case 'server_saved_no_smtp':
-        return `Your enquiry was saved on the server. Add your Gmail App Password in .env for automatic SMTP delivery, or send immediately via WhatsApp or Email below.`;
+        return `Your enquiry was saved on the server. Add your Gmail App Password in .env for automatic SMTP delivery, or send immediately via Email below.`;
       default:
-        return `Your enquiry is validated and ready. Use one of the direct buttons below to send it straight to ${BRAND.email} or WhatsApp.`;
+        return `Your enquiry is validated and ready. Use the direct button below to send it straight to ${BRAND.email}.`;
     }
   };
 
@@ -122,7 +121,7 @@ export default function ContactSection({ preselectedService }) {
 
               <p className="mt-4 text-[15px] font-normal leading-[1.7] text-[#4D5E72]">
                 Share your project brief using the enquiry form or reach out directly via
-                WhatsApp, email, Instagram, or Facebook.
+                email, Instagram, or Facebook.
               </p>
             </div>
 
@@ -142,26 +141,6 @@ export default function ContactSection({ preselectedService }) {
                     </p>
                     <p className="truncate text-sm sm:text-[15px] font-medium text-[#F8F5E6]">
                       {BRAND.email}
-                    </p>
-                  </div>
-                  <ArrowUpRight className="h-4 w-4 text-[#F8F5E6]/50 group-hover:text-[#12FBDD]" />
-                </a>
-
-                <a
-                  href={BRAND.whatsappLink}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center gap-4 p-4 sm:px-5 transition-colors hover:bg-[#152230]"
-                >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#152230] text-[#12FBDD]">
-                    <MessageCircle className="h-4 w-4" />
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#12FBDD]">
-                      WhatsApp
-                    </p>
-                    <p className="tabular-nums text-sm sm:text-[15px] font-medium text-[#F8F5E6]">
-                      {BRAND.whatsappDisplay}
                     </p>
                   </div>
                   <ArrowUpRight className="h-4 w-4 text-[#F8F5E6]/50 group-hover:text-[#12FBDD]" />
@@ -224,13 +203,11 @@ export default function ContactSection({ preselectedService }) {
             </div>
 
             <a
-              href={BRAND.whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={BRAND.emailLink}
               className="group inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center gap-3 rounded-full bg-[#1D2D3D] pl-6 pr-2.5 py-2 text-sm font-semibold text-[#F8F5E6] shadow-card transition-all duration-300 hover:shadow-glow"
             >
-              <MessageCircle className="h-4 w-4 text-[#12FBDD]" />
-              <span>Chat Directly on WhatsApp</span>
+              <Mail className="h-4 w-4 text-[#12FBDD]" />
+              <span>Email Us Directly</span>
               <span className="flex h-8 w-8 items-center justify-center rounded-full bg-logo-gradient text-[#1D2D3D]">
                 <ArrowUpRight className="h-4 w-4 stroke-[2.5]" />
               </span>
@@ -273,15 +250,6 @@ export default function ContactSection({ preselectedService }) {
                         </p>
 
                         <div className="mt-5 flex flex-wrap gap-2.5">
-                          <a
-                            href={submissionResult.links.whatsappUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#1D2D3D] px-5 py-2 text-xs sm:text-sm font-semibold text-[#F8F5E6] hover:bg-brand-gradient"
-                          >
-                            <MessageCircle className="h-4 w-4 text-[#12FBDD]" />
-                            <span>Send Copy via WhatsApp</span>
-                          </a>
                           <a
                             href={submissionResult.links.mailtoUrl}
                             className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#1D2D3D]/25 bg-white px-5 py-2 text-xs sm:text-sm font-semibold text-[#1D2D3D] hover:bg-[#1D2D3D] hover:text-[#F8F5E6] transition-colors"
@@ -459,14 +427,12 @@ export default function ContactSection({ preselectedService }) {
 
                     <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <p className="text-xs text-[#4D5E72]">
-                        Prefer instant messaging?{' '}
+                        Prefer direct email?{' '}
                         <a
-                          href={BRAND.whatsappLink}
-                          target="_blank"
-                          rel="noopener noreferrer"
+                          href={BRAND.emailLink}
                           className="font-semibold text-[#0263FF] underline-offset-2 hover:underline"
                         >
-                          Message on WhatsApp
+                          {BRAND.email}
                         </a>
                         .
                       </p>

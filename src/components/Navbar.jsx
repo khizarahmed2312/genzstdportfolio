@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useScroll, useSpring } from 'framer-motion';
-import { Menu, X, ArrowUpRight, Instagram, MessageCircle } from 'lucide-react';
+import { Menu, X, ArrowUpRight, Instagram, Mail } from 'lucide-react';
 import { BRAND, NAV_LINKS } from '../data/agencyData';
 import { GenZLogoMark, FacebookIcon } from './BrandMark';
 
@@ -212,13 +212,11 @@ export default function Navbar() {
 
                 <div className="grid grid-cols-3 gap-2">
                   <a
-                    href={BRAND.whatsappLink}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    href={BRAND.emailLink}
                     className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-[#1D2D3D]/18 bg-[#FDFBF3] px-2.5 py-2 text-xs font-semibold text-[#1D2D3D]"
                   >
-                    <MessageCircle className="h-4 w-4 text-[#0263FF]" />
-                    <span>WhatsApp</span>
+                    <Mail className="h-4 w-4 text-[#0263FF]" />
+                    <span>Email</span>
                   </a>
                   <a
                     href={BRAND.instagramLink}

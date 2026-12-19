@@ -6,8 +6,6 @@
     'We help businesses build their digital presence through creative design, innovative technology and strategic marketing.',
   email: 'genzstudio26@gmail.com',
   emailLink: 'mailto:genzstudio26@gmail.com',
-  whatsappDisplay: '+92 323 9705414',
-  whatsappLink: 'https://wa.me/923239705414',
   instagramHandle: '@genzmarketingstudio',
   instagramLink: 'https://www.instagram.com/genzmarketingstudio',
   facebookLabel: 'GenZ Studio',
@@ -362,7 +360,7 @@ export const WHY_CHOOSE_ITEMS = [
     icon: 'MessageCircle',
     title: 'Client-focused communication.',
     description:
-      'Direct, responsive collaboration via WhatsApp and email with transparent milestones at every stage.',
+      'Direct, responsive collaboration via email and social channels with transparent milestones at every stage.',
     imageUrl: '/images/why-choose/client-communication.jpg',
   },
   {

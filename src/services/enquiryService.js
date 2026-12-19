@@ -30,7 +30,7 @@ export function validateEnquiry(form) {
 }
 
 /**
- * Builds pre-filled WhatsApp and Email URLs so visitors can also send their
+ * Builds a pre-filled Email URL so visitors can also send their
  * enquiry directly in one click.
  */
 export function buildDirectDispatchLinks(payload) {
@@ -46,12 +46,11 @@ export function buildDirectDispatchLinks(payload) {
     .filter((line) => line !== null)
     .join('\n');
 
-  const whatsappUrl = `${BRAND.whatsappLink}?text=${encodeURIComponent(summaryLines)}`;
   const subject = encodeURIComponent(`Project Enquiry — ${payload.service} (${payload.name})`);
   const body = encodeURIComponent(summaryLines);
   const mailtoUrl = `${BRAND.emailLink}?subject=${subject}&body=${body}`;
 
-  return { whatsappUrl, mailtoUrl };
+  return { mailtoUrl };
 }
 
 function saveLocalBackup(payload) {
@@ -97,7 +96,7 @@ async function submitViaFormSubmit(payload) {
  * 1. Uses VITE_FORMSPREE_ENDPOINT or VITE_WEB3FORMS_KEY if configured.
  * 2. Tries the Express + Nodemailer backend (/api/enquiries) when running.
  * 3. Falls back to FormSubmit AJAX (genzstudio26@gmail.com) for static deployments.
- * 4. Always attaches direct WhatsApp & Email dispatch links.
+ * 4. Always attaches a direct Email dispatch link.
  */
 export async function submitEnquiry(formData) {
   const payload = {
@@ -127,7 +126,7 @@ export async function submitEnquiry(formData) {
     });
 
     if (!res.ok) {
-      throw new Error('Could not deliver your enquiry right now. Please try WhatsApp or email directly.');
+      throw new Error('Could not deliver your enquiry right now. Please try emailing us directly.');
     }
 
     return { mode: 'remote_email', provider: 'Formspree', payload, links };
@@ -149,7 +148,7 @@ export async function submitEnquiry(formData) {
 
     const result = await res.json().catch(() => ({}));
     if (!res.ok || !result.success) {
-      throw new Error('Could not deliver your enquiry right now. Please try WhatsApp or email directly.');
+      throw new Error('Could not deliver your enquiry right now. Please try emailing us directly.');
     }
 
     return { mode: 'remote_email', provider: 'Web3Forms', payload, links };
