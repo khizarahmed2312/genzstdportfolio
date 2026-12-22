@@ -22,9 +22,9 @@ export default function ScrollToTop() {
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             aria-label="Back to top"
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-[#1D2D3D]/20 bg-[#FDFBF3]/95 text-[#162336] shadow-editorial backdrop-blur-sm transition-all hover:border-[#0263FF] hover:text-[#0263FF]"
+            className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-[#120D2B] text-[#C8FF3C] shadow-editorial transition-all hover:bg-[#C8FF3C] hover:text-[#120D2B] hover:border-transparent"
           >
-            <ArrowUp className="h-4 w-4" />
+            <ArrowUp className="h-4 w-4 stroke-[2.5]" />
           </motion.button>
         )}
       </AnimatePresence>

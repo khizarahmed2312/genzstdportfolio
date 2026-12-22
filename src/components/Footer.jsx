@@ -1,33 +1,24 @@
 import React from 'react';
 import { Mail, Instagram, MapPin, ArrowUpRight } from 'lucide-react';
 import { BRAND, NAV_LINKS, SERVICES_ITEMS } from '../data/agencyData';
-import { GenZLogoMark, FacebookIcon } from './BrandMark';
+import { GenZWordmark, FacebookIcon } from './BrandMark';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="relative bg-[#152230] text-[#F8F5E6]">
+    <footer className="relative bg-[#0B081C] text-white">
       <div className="h-1.5 w-full bg-logo-gradient" />
 
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-12">
           {/* Brand Identity */}
           <div className="lg:col-span-4 space-y-4">
-            <a href="#home" className="inline-flex items-center gap-3.5">
-              <GenZLogoMark size="md" />
-              <div>
-                <p className="font-wordmark text-xl font-extrabold tracking-[-0.025em]">
-                  <span className="text-logo-gradient">GENZ STUDIO</span>
-                </p>
-                <p className="mt-0.5 flex items-center gap-1 text-[10.5px] font-semibold uppercase tracking-[0.18em]">
-                  <span className="text-[#F8F5E6]">MARKETING</span>
-                  <span className="text-[#FFB4DF]">AGENCY</span>
-                </p>
-              </div>
+            <a href="#home" className="inline-flex items-center">
+              <GenZWordmark dark />
             </a>
 
-            <p className="max-w-sm text-sm leading-relaxed text-[#F8F5E6]/70">
+            <p className="max-w-sm text-sm leading-relaxed text-[#C8C2DE]">
               A creative digital solutions and marketing agency helping businesses build modern
               websites, cohesive brand identities, engaging video edits, and measurable online
               growth.
@@ -39,7 +30,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GenZ Studio Instagram"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F8F5E6]/15 bg-[#1D2D3D] text-[#F8F5E6] transition-all hover:bg-logo-gradient hover:text-[#1D2D3D] hover:border-transparent"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#120D2B] text-white transition-all hover:bg-logo-gradient hover:border-transparent"
               >
                 <Instagram className="h-4 w-4" />
               </a>
@@ -48,14 +39,14 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GenZ Studio Facebook Page"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F8F5E6]/15 bg-[#1D2D3D] text-[#F8F5E6] transition-all hover:bg-logo-gradient hover:text-[#1D2D3D] hover:border-transparent"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#120D2B] text-white transition-all hover:bg-logo-gradient hover:border-transparent"
               >
                 <FacebookIcon className="h-4 w-4" />
               </a>
               <a
                 href={BRAND.emailLink}
                 aria-label="Email GenZ Studio"
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#F8F5E6]/15 bg-[#1D2D3D] text-[#F8F5E6] transition-all hover:bg-logo-gradient hover:text-[#1D2D3D] hover:border-transparent"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#120D2B] text-white transition-all hover:bg-[#C8FF3C] hover:text-[#120D2B] hover:border-transparent"
               >
                 <Mail className="h-4 w-4" />
               </a>
@@ -64,7 +55,7 @@ export default function Footer() {
 
           {/* Quick Navigation */}
           <div className="lg:col-span-2">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#00E4F1]">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#C8FF3C]">
               Quick Links
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -72,7 +63,7 @@ export default function Footer() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    className="text-[#F8F5E6]/75 transition-colors hover:text-[#12FBDD]"
+                    className="text-[#C8C2DE] transition-colors hover:text-[#C8FF3C]"
                   >
                     {link.label}
                   </a>
@@ -83,7 +74,7 @@ export default function Footer() {
 
           {/* Services Links */}
           <div className="lg:col-span-3">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FFB4DF]">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#FF68B6]">
               Services
             </h4>
             <ul className="mt-4 space-y-2.5 text-sm">
@@ -91,7 +82,7 @@ export default function Footer() {
                 <li key={service.id}>
                   <a
                     href="#services"
-                    className="text-[#F8F5E6]/75 transition-colors hover:text-[#FFB4DF]"
+                    className="text-[#C8C2DE] transition-colors hover:text-[#FF68B6]"
                   >
                     {service.title}
                   </a>
@@ -102,16 +93,16 @@ export default function Footer() {
 
           {/* Contact Information */}
           <div className="lg:col-span-3">
-            <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#12FBDD]">
+            <h4 className="text-xs font-semibold uppercase tracking-[0.14em] text-[#A977FF]">
               Contact
             </h4>
-            <ul className="mt-4 space-y-3 text-sm text-[#F8F5E6]/80">
+            <ul className="mt-4 space-y-3 text-sm text-[#C8C2DE]">
               <li>
                 <a
                   href={BRAND.emailLink}
-                  className="inline-flex items-center gap-2 hover:text-[#00E4F1] transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-[#C8FF3C] transition-colors"
                 >
-                  <Mail className="h-4 w-4 text-[#00E4F1] shrink-0" />
+                  <Mail className="h-4 w-4 text-[#C8FF3C] shrink-0" />
                   <span className="break-all">{BRAND.email}</span>
                 </a>
               </li>
@@ -120,9 +111,9 @@ export default function Footer() {
                   href={BRAND.instagramLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 hover:text-[#FFB4DF] transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-[#FF68B6] transition-colors"
                 >
-                  <Instagram className="h-4 w-4 text-[#FFB4DF] shrink-0" />
+                  <Instagram className="h-4 w-4 text-[#FF68B6] shrink-0" />
                   <span>{BRAND.instagramHandle}</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
@@ -132,24 +123,26 @@ export default function Footer() {
                   href={BRAND.facebookLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 hover:text-[#00E4F1] transition-colors"
+                  className="inline-flex items-center gap-2 hover:text-[#A977FF] transition-colors"
                 >
-                  <FacebookIcon className="h-4 w-4 text-[#00A8FF] shrink-0" />
+                  <FacebookIcon className="h-4 w-4 text-[#A977FF] shrink-0" />
                   <span>Facebook Page</span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </li>
-              <li className="inline-flex items-center gap-2 text-[#F8F5E6]/65">
-                <MapPin className="h-4 w-4 text-[#D6B4E8] shrink-0" />
+              <li className="inline-flex items-center gap-2 text-[#C8C2DE]/80">
+                <MapPin className="h-4 w-4 text-[#C8C2DE] shrink-0" />
                 <span>{BRAND.location}</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <div className="mt-12 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-[#F8F5E6]/12 pt-6 text-xs text-[#F8F5E6]/55">
-          <p>&copy; {currentYear} GenZ Studio. All rights reserved.</p>
-          <p>{BRAND.tagline}</p>
+        <div className="mt-14 border-t border-white/10 pt-8">
+          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#C8C2DE]/75">
+            <p>&copy; {currentYear} GenZ Studio. All rights reserved.</p>
+            <p>{BRAND.tagline}</p>
+          </div>
         </div>
       </div>
     </footer>

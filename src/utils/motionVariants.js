@@ -1,6 +1,6 @@
 export const EASE_EDITORIAL = [0.22, 1, 0.36, 1];
 
-export const VIEWPORT_ONCE = { once: true, amount: 0.16 };
+export const VIEWPORT_ONCE = { once: true, amount: 0.05 };
 
 export const fadeUp = {
   hidden: { opacity: 0, y: 24 },

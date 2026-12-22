@@ -8,12 +8,62 @@
   emailLink: 'mailto:genzstudio26@gmail.com',
   instagramHandle: '@genzmarketingstudio',
   instagramLink: 'https://www.instagram.com/genzmarketingstudio',
+  instagramBio: 'Digital solutions, creative branding, web development & reels.',
   facebookLabel: 'GenZ Studio',
   facebookLink:
     'https://www.facebook.com/profile.php?id=61597100796525&rdid=R9HKcHSVr6xcgez2&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1GCf1oKVjp%2F#',
   location: 'Online Digital Solutions Agency',
-  logoSrc: '/genz-studio-logo.jpeg',
+  logoSrc: '/images/brand/genz-icon.png',
+  wordmarkSrc: '/images/brand/genz-wordmark.png',
 };
+
+export const INSTAGRAM_POSTS = [
+  {
+    id: 'DgvIQ2-tHzF',
+    type: 'p',
+    label: 'Post',
+    title: 'What Does Your Brand Need?',
+    date: 'Dec 10, 2026',
+    permalink: 'https://www.instagram.com/genzmarketingstudio/p/DgvIQ2-tHzF/',
+    embedUrl: 'https://www.instagram.com/p/DgvIQ2-tHzF/embed/',
+  },
+  {
+    id: 'DgvIFM6NKyI',
+    type: 'p',
+    label: 'Post',
+    title: 'For Brands That Get It',
+    date: 'Dec 9, 2026',
+    permalink: 'https://www.instagram.com/genzmarketingstudio/p/DgvIFM6NKyI/',
+    embedUrl: 'https://www.instagram.com/p/DgvIFM6NKyI/embed/',
+  },
+  {
+    id: 'DgvGtZyt6El',
+    type: 'reel',
+    label: 'Reel',
+    title: 'Real Growth for Dental Clinics',
+    date: 'Dec 9, 2026',
+    permalink: 'https://www.instagram.com/genzmarketingstudio/reel/DgvGtZyt6El/',
+    embedUrl: 'https://www.instagram.com/reel/DgvGtZyt6El/embed/',
+  },
+  {
+    id: 'Dgl8hKSBMOA',
+    type: 'reel',
+    label: 'Reel',
+    title: 'More Than Just Being Online',
+    date: 'Dec 5, 2026',
+    permalink: 'https://www.instagram.com/genzmarketingstudio/reel/Dgl8hKSBMOA/',
+    embedUrl: 'https://www.instagram.com/reel/Dgl8hKSBMOA/embed/',
+  },
+  {
+    id: 'Dgkl5bntfjt',
+    type: 'p',
+    label: 'Post',
+    title: 'Welcome to GenZ Studio',
+    date: 'Dec 5, 2026',
+    permalink: 'https://www.instagram.com/genzmarketingstudio/p/Dgkl5bntfjt/',
+    embedUrl: 'https://www.instagram.com/p/Dgkl5bntfjt/embed/',
+  },
+];
 
 export const NAV_LINKS = [
   { label: 'About', href: '#about' },
@@ -36,7 +86,7 @@ export const ABOUT_DATA = {
       id: 'vision',
       title: 'Our Vision',
       description:
-        'To be the trusted creative partner for ambitious businesses worldwideâ€”turning bold concepts into cohesive, high-performing digital brands.',
+        'To be the trusted creative partner for ambitious businesses worldwide—turning bold concepts into cohesive, high-performing digital brands.',
     },
     {
       id: 'mission',
@@ -339,7 +389,7 @@ export const WHY_CHOOSE_ITEMS = [
     icon: 'Sparkles',
     title: 'Creative and innovative solutions.',
     description:
-      'Fresh visual thinking tailored to modern audiencesâ€”never recycled cookie-cutter templates.',
+      'Fresh visual thinking tailored to modern audiences—never recycled cookie-cutter templates.',
     imageUrl: '/images/why-choose/creative-solutions.jpg',
   },
   {

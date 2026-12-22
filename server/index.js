@@ -109,20 +109,20 @@ async function sendEnquiryEmail(record) {
       record.details,
     ].join('\n'),
     html: `
-      <div style="font-family: Arial, sans-serif; background:#F8F5E6; padding:24px; color:#162336;">
-        <div style="max-width:600px; margin:0 auto; background:#FDFBF3; border-radius:16px; border:1px solid #E5DEC7; overflow:hidden;">
-          <div style="background:#162336; padding:20px 24px; color:#F8F5E6;">
+      <div style="font-family: Arial, sans-serif; background:#F3F0FA; padding:24px; color:#120D2B;">
+        <div style="max-width:600px; margin:0 auto; background:#FFFFFF; border-radius:16px; border:1px solid #E3DCF2; overflow:hidden;">
+          <div style="background:#120D2B; padding:20px 24px; color:#FFFFFF;">
             <h2 style="margin:0; font-size:20px;">New Project Enquiry — GenZ Studio</h2>
-            <p style="margin:6px 0 0; font-size:13px; color:#00E4F1;">${safeService}</p>
+            <p style="margin:6px 0 0; font-size:13px; color:#C8FF3C;">${safeService}</p>
           </div>
           <div style="padding:24px; font-size:14px; line-height:1.6;">
             <p><strong>Name:</strong> ${safeName}</p>
-            <p><strong>Email:</strong> <a href="mailto:${safeEmail}">${safeEmail}</a></p>
+            <p><strong>Email:</strong> <a href="mailto:${safeEmail}" style="color:#7E3DF0;">${safeEmail}</a></p>
             <p><strong>Business Name:</strong> ${safeBusiness}</p>
             <p><strong>Service Requested:</strong> ${safeService}</p>
-            <hr style="border:none; border-top:1px solid #E5DEC7; margin:16px 0;" />
+            <hr style="border:none; border-top:1px solid #E3DCF2; margin:16px 0;" />
             <p style="margin-bottom:6px;"><strong>Project Details:</strong></p>
-            <p style="margin:0; background:#F8F5E6; padding:14px; border-radius:10px;">${safeDetails}</p>
+            <p style="margin:0; background:#F3F0FA; padding:14px; border-radius:10px;">${safeDetails}</p>
           </div>
         </div>
       </div>

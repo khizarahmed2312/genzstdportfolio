@@ -5,20 +5,26 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: #f8f5e6;
-    color: #1d2d3d;
+    background-color: #fafaff;
+    color: #120d2b;
     font-family: 'Inter Variable', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     font-optical-sizing: auto;
+    caret-color: #7e3df0;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid #7e3df0;
+    outline-offset: 3px;
+  }
+
   body {
     font-family: 'Inter Variable', 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background-color: #f8f5e6;
-    color: #1d2d3d;
+    background-color: #fafaff;
+    color: #120d2b;
     font-weight: 400;
     line-height: 1.65;
     letter-spacing: -0.008em;
@@ -27,21 +33,21 @@
 
   h1 {
     font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Inter Variable', 'Inter', system-ui, sans-serif;
-    letter-spacing: -0.032em;
-    line-height: 1.07;
+    letter-spacing: -0.036em;
+    line-height: 1.04;
   }
 
   h2 {
     font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Inter Variable', 'Inter', system-ui, sans-serif;
-    letter-spacing: -0.028em;
-    line-height: 1.14;
+    letter-spacing: -0.03em;
+    line-height: 1.12;
   }
 
   h3,
   h4 {
     font-family: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', 'Inter Variable', 'Inter', system-ui, sans-serif;
     letter-spacing: -0.02em;
-    line-height: 1.28;
+    line-height: 1.26;
   }
 
   p {
@@ -57,80 +63,35 @@
 }
 
 @layer utilities {
-  /* Exact 6-stop gradient sampled directly from the GENZ STUDIO logo wordmark */
+  /* Exact Violet -> Orchid -> Hot Pink gradient sampled from the updated Z icon */
   .bg-logo-gradient {
-    background-image: linear-gradient(
-      100deg,
-      #0263ff 0%,
-      #00a8ff 22%,
-      #00e4f1 42%,
-      #12fbdd 58%,
-      #d6b4e8 78%,
-      #ffb4df 100%
-    );
+    background-image: linear-gradient(135deg, #7e3df0 0%, #ad3dcd 48%, #ed3d9c 100%);
   }
 
-  /* Rich interactive button gradient using the exact logo hue family with white-text contrast */
+  /* Deeper interactive gradient for crisp white-text contrast */
   .bg-brand-gradient {
-    background-image: linear-gradient(
-      105deg,
-      #0263ff 0%,
-      #0099f7 26%,
-      #00c4d6 50%,
-      #9b51e0 76%,
-      #c81d77 100%
-    );
+    background-image: linear-gradient(120deg, #6e2ee0 0%, #9e30c8 52%, #d92b88 100%);
   }
 
-  /* Exact logo wordmark gradient for text placed on #1D2D3D deep navy surfaces/pills */
+  /* High-impact Violet -> Pink gradient text tuned for dark #120D2B obsidian surfaces */
   .text-logo-gradient {
-    background-image: linear-gradient(
-      100deg,
-      #0263ff 0%,
-      #00b8ff 20%,
-      #00e4f1 40%,
-      #12fbdd 58%,
-      #e0bdf0 78%,
-      #ffb4df 100%
-    );
+    background-image: linear-gradient(110deg, #a977ff 0%, #e168ce 48%, #ff68b6 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
-  /* High-contrast logo gradient tuned for text directly on #F8F5E6 cream surfaces */
+  /* High-contrast Violet -> Pink gradient text tuned for light #FAFAFF / #FFFFFF surfaces */
   .text-brand-gradient {
-    background-image: linear-gradient(
-      102deg,
-      #0263ff 0%,
-      #008eed 28%,
-      #00b2c4 50%,
-      #8b46df 75%,
-      #c81d77 100%
-    );
+    background-image: linear-gradient(110deg, #6d2ae2 0%, #a930c2 52%, #e1278a 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
-  /* Alias for light gradient text on deep navy sections */
-  .text-brand-gradient-light {
-    background-image: linear-gradient(
-      100deg,
-      #2b84ff 0%,
-      #00e4f1 32%,
-      #12fbdd 54%,
-      #e2c0f2 78%,
-      #ffb4df 100%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-
-  /* Gradient border card / pill wrapper */
-  .ring-logo-gradient {
-    position: relative;
+  /* Signature asymmetric Z-icon corner geometry (sharp bottom-left, rounded others) */
+  .logo-shape {
+    border-radius: 26% 26% 26% 6%;
   }
 
   .font-wordmark {
@@ -139,7 +100,26 @@
   }
 
   .agency-photo {
-    filter: contrast(1.03) saturate(0.94);
+    filter: contrast(1.04) saturate(0.98);
+  }
+
+  .bg-editorial-grid {
+    background-image:
+      linear-gradient(to right, rgba(18, 13, 43, 0.042) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(18, 13, 43, 0.042) 1px, transparent 1px);
+    background-size: 54px 54px;
+  }
+
+  .bg-dark-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.048) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.048) 1px, transparent 1px);
+    background-size: 54px 54px;
+  }
+
+  .marquee-mask {
+    -webkit-mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
   }
 }
 
@@ -168,21 +148,21 @@
   }
 }
 
-/* Custom subtle scrollbar matching #F8F5E6 cream & #1D2D3D logo navy */
+/* Custom scrollbar matching #F3F0FA mist & #120D2B ink */
 ::-webkit-scrollbar {
   width: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f8f5e6;
+  background: #f3f0fa;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1d2d3d;
+  background: #120d2b;
   border-radius: 9999px;
-  border: 2px solid #f8f5e6;
+  border: 2px solid #f3f0fa;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #0263ff;
+  background: #7e3df0;
 }

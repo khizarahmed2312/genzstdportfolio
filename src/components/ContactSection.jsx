@@ -14,6 +14,7 @@ import { BRAND, SERVICES_ITEMS } from '../data/agencyData';
 import { validateEnquiry, submitEnquiry } from '../services/enquiryService';
 import { BrandEyebrow, SparkleIcon, FacebookIcon } from './BrandMark';
 import InstagramConnect from './InstagramConnect';
+import { VIEWPORT_ONCE } from '../utils/motionVariants';
 
 const SERVICE_OPTIONS = [
   ...SERVICES_ITEMS.map((s) => s.title),
@@ -99,7 +100,7 @@ export default function ContactSection({ preselectedService }) {
   return (
     <section
       id="contact"
-      className="relative overflow-hidden bg-[#FDFBF3] py-20 sm:py-24 lg:py-28 border-t border-[#1D2D3D]/10 text-[#1D2D3D]"
+      className="relative overflow-hidden bg-white py-20 sm:py-24 lg:py-28 border-t border-[#120D2B]/10 text-[#120D2B]"
     >
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-12 items-start">
@@ -107,94 +108,94 @@ export default function ContactSection({ preselectedService }) {
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={VIEWPORT_ONCE}
             transition={{ duration: 0.5 }}
             className="lg:col-span-5 space-y-6"
           >
             <div>
-              <BrandEyebrow primary="09 • CONTACT" accent="GENZ STUDIO" />
+              <BrandEyebrow primary="CONTACT" accent="GENZ STUDIO" />
 
-              <h2 className="mt-4 font-wordmark text-3xl sm:text-4xl lg:text-[2.55rem] font-bold leading-[1.13] tracking-[-0.028em] text-[#1D2D3D]">
+              <h2 className="mt-4 font-wordmark text-3xl sm:text-4xl lg:text-[2.55rem] font-extrabold leading-[1.12] tracking-[-0.03em] text-[#120D2B]">
                 Let&apos;s Build Your Next{' '}
                 <span className="text-brand-gradient">Digital Experience</span>
               </h2>
 
-              <p className="mt-4 text-[15px] font-normal leading-[1.7] text-[#4D5E72]">
+              <p className="mt-4 text-[15px] font-normal leading-[1.7] text-[#595373]">
                 Share your project brief using the enquiry form or reach out directly via
                 email, Instagram, or Facebook.
               </p>
             </div>
 
-            {/* Logo-Navy Contact Card */}
-            <div className="overflow-hidden rounded-2xl border border-[#1D2D3D]/15 bg-[#1D2D3D] text-[#F8F5E6] shadow-editorial">
-              <div className="divide-y divide-[#F8F5E6]/10">
+            {/* Obsidian Contact Card */}
+            <div className="overflow-hidden rounded-[1.5rem] rounded-bl-lg border border-[#120D2B]/12 bg-[#120D2B] text-white shadow-editorial">
+              <div className="divide-y divide-white/10">
                 <a
                   href={BRAND.emailLink}
-                  className="group flex items-center gap-4 p-4 sm:px-5 transition-colors hover:bg-[#152230]"
+                  className="group flex items-center gap-4 p-4 sm:px-5 transition-colors hover:bg-[#1A1338]"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#152230] text-[#00E4F1]">
+                  <span className="logo-shape flex h-10 w-10 shrink-0 items-center justify-center bg-[#0B081C] text-[#C8FF3C]">
                     <Mail className="h-4 w-4" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#00E4F1]">
+                    <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#C8FF3C]">
                       Email
                     </p>
-                    <p className="truncate text-sm sm:text-[15px] font-medium text-[#F8F5E6]">
+                    <p className="truncate text-sm sm:text-[15px] font-medium text-white">
                       {BRAND.email}
                     </p>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 text-[#F8F5E6]/50 group-hover:text-[#12FBDD]" />
+                  <ArrowUpRight className="h-4 w-4 text-white/50 group-hover:text-[#C8FF3C]" />
                 </a>
 
                 <a
                   href={BRAND.instagramLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-4 p-4 sm:px-5 transition-colors hover:bg-[#152230]"
+                  className="group flex items-center gap-4 p-4 sm:px-5 transition-colors hover:bg-[#1A1338]"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#152230] text-[#FFB4DF]">
+                  <span className="logo-shape flex h-10 w-10 shrink-0 items-center justify-center bg-[#0B081C] text-[#FF68B6]">
                     <Instagram className="h-4 w-4" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#FFB4DF]">
+                    <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#FF68B6]">
                       Instagram
                     </p>
-                    <p className="text-sm sm:text-[15px] font-medium text-[#F8F5E6]">
+                    <p className="text-sm sm:text-[15px] font-medium text-white">
                       {BRAND.instagramHandle}
                     </p>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 text-[#F8F5E6]/50 group-hover:text-[#FFB4DF]" />
+                  <ArrowUpRight className="h-4 w-4 text-white/50 group-hover:text-[#FF68B6]" />
                 </a>
 
                 <a
                   href={BRAND.facebookLink}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center gap-4 p-4 sm:px-5 transition-colors hover:bg-[#152230]"
+                  className="group flex items-center gap-4 p-4 sm:px-5 transition-colors hover:bg-[#1A1338]"
                 >
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#152230] text-[#00A8FF]">
+                  <span className="logo-shape flex h-10 w-10 shrink-0 items-center justify-center bg-[#0B081C] text-[#A977FF]">
                     <FacebookIcon className="h-4 w-4" />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#00A8FF]">
+                    <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#A977FF]">
                       Facebook Page
                     </p>
-                    <p className="text-sm sm:text-[15px] font-medium text-[#F8F5E6]">
+                    <p className="text-sm sm:text-[15px] font-medium text-white">
                       {BRAND.facebookLabel}
                     </p>
                   </div>
-                  <ArrowUpRight className="h-4 w-4 text-[#F8F5E6]/50 group-hover:text-[#00E4F1]" />
+                  <ArrowUpRight className="h-4 w-4 text-white/50 group-hover:text-[#A977FF]" />
                 </a>
 
                 <div className="flex items-center gap-4 p-4 sm:px-5">
-                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#152230] text-[#D6B4E8]">
+                  <span className="logo-shape flex h-10 w-10 shrink-0 items-center justify-center bg-[#0B081C] text-[#C8C2DE]">
                     <MapPin className="h-4 w-4" />
                   </span>
                   <div>
-                    <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#D6B4E8]">
+                    <p className="text-[11px] font-medium uppercase tracking-[0.08em] text-[#C8C2DE]">
                       Business Location
                     </p>
-                    <p className="text-sm sm:text-[15px] font-medium text-[#F8F5E6]">
+                    <p className="text-sm sm:text-[15px] font-medium text-white">
                       Online Agency &mdash; Remote Worldwide
                     </p>
                   </div>
@@ -204,55 +205,55 @@ export default function ContactSection({ preselectedService }) {
 
             <a
               href={BRAND.emailLink}
-              className="group inline-flex min-h-[50px] w-full sm:w-auto items-center justify-center gap-3 rounded-full bg-[#1D2D3D] pl-6 pr-2.5 py-2 text-sm font-semibold text-[#F8F5E6] shadow-card transition-all duration-300 hover:shadow-glow"
+              className="group inline-flex min-h-[52px] w-full sm:w-auto items-center justify-center gap-3 rounded-full bg-[#120D2B] pl-6 pr-2 py-2 text-sm font-semibold text-white shadow-card transition-all duration-300 hover:shadow-glow"
             >
-              <Mail className="h-4 w-4 text-[#12FBDD]" />
+              <Mail className="h-4 w-4 text-[#C8FF3C]" />
               <span>Email Us Directly</span>
-              <span className="flex h-8 w-8 items-center justify-center rounded-full bg-logo-gradient text-[#1D2D3D]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#C8FF3C] text-[#120D2B] transition-transform group-hover:rotate-12">
                 <ArrowUpRight className="h-4 w-4 stroke-[2.5]" />
               </span>
             </a>
           </motion.div>
 
-          {/* Right Column: Cream Enquiry Form + Instagram Connect */}
+          {/* Right Column: Enquiry Form */}
           <motion.div
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={VIEWPORT_ONCE}
             transition={{ duration: 0.5, delay: 0.08 }}
-            className="lg:col-span-7 space-y-6"
+            className="lg:col-span-7"
           >
-            <div className="overflow-hidden rounded-2xl border border-[#1D2D3D]/12 bg-white shadow-editorial">
+            <div className="overflow-hidden rounded-[1.75rem] border border-[#120D2B]/10 bg-[#FAFAFF] shadow-editorial">
               <div className="p-6 sm:p-8 lg:p-9">
-                <div className="flex items-center justify-between border-b border-[#1D2D3D]/12 pb-5">
+                <div className="flex items-center justify-between border-b border-[#120D2B]/10 pb-5">
                   <div>
-                    <h3 className="font-wordmark text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#1D2D3D]">
+                    <h3 className="font-wordmark text-xl sm:text-2xl font-bold tracking-[-0.02em] text-[#120D2B]">
                       Project Enquiry
                     </h3>
-                    <p className="mt-1 text-sm text-[#4D5E72]">
+                    <p className="mt-1 text-sm text-[#595373]">
                       Tell us about your project. Enquiries deliver directly to{' '}
-                      <span className="font-semibold text-[#1D2D3D]">{BRAND.email}</span>.
+                      <span className="font-semibold text-[#120D2B]">{BRAND.email}</span>.
                     </p>
                   </div>
-                  <SparkleIcon className="h-6 w-6 text-[#1D2D3D] shrink-0" />
+                  <SparkleIcon className="h-6 w-6 text-[#7E3DF0] shrink-0" />
                 </div>
 
                 {status === 'success' && submissionResult ? (
-                  <div className="mt-6 rounded-xl border border-[#0263FF]/30 bg-[#FDFBF3] p-5 sm:p-6">
+                  <div className="mt-6 rounded-2xl border border-[#7E3DF0]/30 bg-white p-5 sm:p-6">
                     <div className="flex items-start gap-3">
-                      <CheckCircle2 className="h-5 w-5 shrink-0 text-[#0263FF] mt-0.5" />
+                      <CheckCircle2 className="h-5 w-5 shrink-0 text-[#7E3DF0] mt-0.5" />
                       <div>
-                        <h4 className="font-wordmark text-lg font-semibold text-[#1D2D3D]">
+                        <h4 className="font-wordmark text-lg font-bold text-[#120D2B]">
                           Enquiry Sent
                         </h4>
-                        <p className="mt-1.5 text-sm leading-relaxed text-[#4D5E72]">
+                        <p className="mt-1.5 text-sm leading-relaxed text-[#595373]">
                           {getSuccessCopy(submissionResult)}
                         </p>
 
                         <div className="mt-5 flex flex-wrap gap-2.5">
                           <a
                             href={submissionResult.links.mailtoUrl}
-                            className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#1D2D3D]/25 bg-white px-5 py-2 text-xs sm:text-sm font-semibold text-[#1D2D3D] hover:bg-[#1D2D3D] hover:text-[#F8F5E6] transition-colors"
+                            className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#120D2B]/20 bg-white px-5 py-2 text-xs sm:text-sm font-semibold text-[#120D2B] hover:bg-[#120D2B] hover:text-white transition-colors"
                           >
                             <Mail className="h-4 w-4" />
                             <span>Open in Email App</span>
@@ -263,7 +264,7 @@ export default function ContactSection({ preselectedService }) {
                               setStatus('idle');
                               setSubmissionResult(null);
                             }}
-                            className="inline-flex min-h-[40px] items-center rounded-full px-4 py-2 text-xs font-medium text-[#4D5E72] hover:text-[#1D2D3D]"
+                            className="inline-flex min-h-[40px] items-center rounded-full px-4 py-2 text-xs font-medium text-[#595373] hover:text-[#120D2B]"
                           >
                             New Enquiry
                           </button>
@@ -276,9 +277,9 @@ export default function ContactSection({ preselectedService }) {
                     {status === 'error' && serverError && (
                       <div
                         role="alert"
-                        className="flex items-start gap-2.5 rounded-xl border border-[#C81D77]/35 bg-[#C81D77]/10 p-4 text-sm text-[#1D2D3D]"
+                        className="flex items-start gap-2.5 rounded-xl border border-[#ED3D9C]/40 bg-[#ED3D9C]/10 p-4 text-sm text-[#120D2B]"
                       >
-                        <AlertCircle className="h-5 w-5 shrink-0 text-[#C81D77]" />
+                        <AlertCircle className="h-5 w-5 shrink-0 text-[#ED3D9C]" />
                         <span>{serverError}</span>
                       </div>
                     )}
@@ -287,9 +288,9 @@ export default function ContactSection({ preselectedService }) {
                       <div>
                         <label
                           htmlFor="enquiry-name"
-                          className="block text-[13px] font-medium text-[#1D2D3D]"
+                          className="block text-[13px] font-semibold text-[#120D2B]"
                         >
-                          Your Name <span className="text-[#C81D77]">*</span>
+                          Your Name <span className="text-[#ED3D9C]">*</span>
                         </label>
                         <input
                           id="enquiry-name"
@@ -300,10 +301,10 @@ export default function ContactSection({ preselectedService }) {
                           onChange={handleChange}
                           placeholder="Full name"
                           aria-invalid={Boolean(errors.name)}
-                          className={`mt-1.5 w-full rounded-xl border bg-[#FDFBF3] px-4 py-3 text-sm text-[#1D2D3D] placeholder-[#4D5E72]/55 transition-colors focus:bg-white focus:outline-none ${
+                          className={`mt-1.5 w-full rounded-xl border bg-white px-4 py-3 text-sm text-[#120D2B] placeholder-[#595373]/55 transition-colors focus:outline-none ${
                             errors.name
-                              ? 'border-[#C81D77] focus:border-[#C81D77]'
-                              : 'border-[#1D2D3D]/18 focus:border-[#0263FF]'
+                              ? 'border-[#ED3D9C] focus:border-[#ED3D9C]'
+                              : 'border-[#120D2B]/15 focus:border-[#7E3DF0]'
                           }`}
                         />
                         {errors.name && (
@@ -316,9 +317,9 @@ export default function ContactSection({ preselectedService }) {
                       <div>
                         <label
                           htmlFor="enquiry-email"
-                          className="block text-[13px] font-medium text-[#1D2D3D]"
+                          className="block text-[13px] font-semibold text-[#120D2B]"
                         >
-                          Email Address <span className="text-[#C81D77]">*</span>
+                          Email Address <span className="text-[#ED3D9C]">*</span>
                         </label>
                         <input
                           id="enquiry-email"
@@ -329,10 +330,10 @@ export default function ContactSection({ preselectedService }) {
                           onChange={handleChange}
                           placeholder="you@company.com"
                           aria-invalid={Boolean(errors.email)}
-                          className={`mt-1.5 w-full rounded-xl border bg-[#FDFBF3] px-4 py-3 text-sm text-[#1D2D3D] placeholder-[#4D5E72]/55 transition-colors focus:bg-white focus:outline-none ${
+                          className={`mt-1.5 w-full rounded-xl border bg-white px-4 py-3 text-sm text-[#120D2B] placeholder-[#595373]/55 transition-colors focus:outline-none ${
                             errors.email
-                              ? 'border-[#C81D77] focus:border-[#C81D77]'
-                              : 'border-[#1D2D3D]/18 focus:border-[#0263FF]'
+                              ? 'border-[#ED3D9C] focus:border-[#ED3D9C]'
+                              : 'border-[#120D2B]/15 focus:border-[#7E3DF0]'
                           }`}
                         />
                         {errors.email && (
@@ -347,10 +348,10 @@ export default function ContactSection({ preselectedService }) {
                       <div>
                         <label
                           htmlFor="enquiry-business"
-                          className="block text-[13px] font-medium text-[#1D2D3D]"
+                          className="block text-[13px] font-semibold text-[#120D2B]"
                         >
                           Business Name{' '}
-                          <span className="font-normal text-[#4D5E72]">(optional)</span>
+                          <span className="font-normal text-[#595373]">(optional)</span>
                         </label>
                         <input
                           id="enquiry-business"
@@ -360,16 +361,16 @@ export default function ContactSection({ preselectedService }) {
                           value={form.businessName}
                           onChange={handleChange}
                           placeholder="Company or brand"
-                          className="mt-1.5 w-full rounded-xl border border-[#1D2D3D]/18 bg-[#FDFBF3] px-4 py-3 text-sm text-[#1D2D3D] placeholder-[#4D5E72]/55 transition-colors focus:border-[#0263FF] focus:bg-white focus:outline-none"
+                          className="mt-1.5 w-full rounded-xl border border-[#120D2B]/15 bg-white px-4 py-3 text-sm text-[#120D2B] placeholder-[#595373]/55 transition-colors focus:border-[#7E3DF0] focus:outline-none"
                         />
                       </div>
 
                       <div>
                         <label
                           htmlFor="enquiry-service"
-                          className="block text-[13px] font-medium text-[#1D2D3D]"
+                          className="block text-[13px] font-semibold text-[#120D2B]"
                         >
-                          Service Needed <span className="text-[#C81D77]">*</span>
+                          Service Needed <span className="text-[#ED3D9C]">*</span>
                         </label>
                         <select
                           id="enquiry-service"
@@ -377,10 +378,10 @@ export default function ContactSection({ preselectedService }) {
                           value={form.service}
                           onChange={handleChange}
                           aria-invalid={Boolean(errors.service)}
-                          className={`mt-1.5 w-full rounded-xl border bg-[#FDFBF3] px-4 py-3 text-sm text-[#1D2D3D] transition-colors focus:bg-white focus:outline-none ${
+                          className={`mt-1.5 w-full rounded-xl border bg-white px-4 py-3 text-sm text-[#120D2B] transition-colors focus:outline-none ${
                             errors.service
-                              ? 'border-[#C81D77] focus:border-[#C81D77]'
-                              : 'border-[#1D2D3D]/18 focus:border-[#0263FF]'
+                              ? 'border-[#ED3D9C] focus:border-[#ED3D9C]'
+                              : 'border-[#120D2B]/15 focus:border-[#7E3DF0]'
                           }`}
                         >
                           {SERVICE_OPTIONS.map((option) => (
@@ -400,9 +401,9 @@ export default function ContactSection({ preselectedService }) {
                     <div>
                       <label
                         htmlFor="enquiry-details"
-                        className="block text-[13px] font-medium text-[#1D2D3D]"
+                        className="block text-[13px] font-semibold text-[#120D2B]"
                       >
-                        Project Details <span className="text-[#C81D77]">*</span>
+                        Project Details <span className="text-[#ED3D9C]">*</span>
                       </label>
                       <textarea
                         id="enquiry-details"
@@ -412,10 +413,10 @@ export default function ContactSection({ preselectedService }) {
                         onChange={handleChange}
                         placeholder="Briefly describe your goals, scope, and timeline..."
                         aria-invalid={Boolean(errors.details)}
-                        className={`mt-1.5 w-full rounded-xl border bg-[#FDFBF3] px-4 py-3 text-sm text-[#1D2D3D] placeholder-[#4D5E72]/55 transition-colors focus:bg-white focus:outline-none resize-y ${
+                        className={`mt-1.5 w-full rounded-xl border bg-white px-4 py-3 text-sm text-[#120D2B] placeholder-[#595373]/55 transition-colors focus:outline-none resize-y ${
                           errors.details
-                            ? 'border-[#C81D77] focus:border-[#C81D77]'
-                            : 'border-[#1D2D3D]/18 focus:border-[#0263FF]'
+                            ? 'border-[#ED3D9C] focus:border-[#ED3D9C]'
+                            : 'border-[#120D2B]/15 focus:border-[#7E3DF0]'
                         }`}
                       />
                       {errors.details && (
@@ -426,11 +427,11 @@ export default function ContactSection({ preselectedService }) {
                     </div>
 
                     <div className="pt-1 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                      <p className="text-xs text-[#4D5E72]">
+                      <p className="text-xs text-[#595373]">
                         Prefer direct email?{' '}
                         <a
                           href={BRAND.emailLink}
-                          className="font-semibold text-[#0263FF] underline-offset-2 hover:underline"
+                          className="font-semibold text-[#7E3DF0] underline-offset-2 hover:underline"
                         >
                           {BRAND.email}
                         </a>
@@ -439,17 +440,17 @@ export default function ContactSection({ preselectedService }) {
                       <button
                         type="submit"
                         disabled={status === 'submitting'}
-                        className="group inline-flex min-h-[48px] items-center justify-center gap-3 rounded-full bg-[#1D2D3D] pl-6 pr-2.5 py-2 text-sm font-semibold text-[#F8F5E6] shadow-card transition-all duration-300 hover:shadow-glow disabled:opacity-60"
+                        className="group inline-flex min-h-[50px] items-center justify-center gap-3 rounded-full bg-[#120D2B] pl-6 pr-2 py-2 text-sm font-semibold text-white shadow-card transition-all duration-300 hover:shadow-glow disabled:opacity-60"
                       >
                         {status === 'submitting' ? (
                           <>
-                            <Loader2 className="h-4 w-4 animate-spin text-[#12FBDD]" />
+                            <Loader2 className="h-4 w-4 animate-spin text-[#C8FF3C]" />
                             <span className="pr-3">Sending...</span>
                           </>
                         ) : (
                           <>
                             <span>Submit Enquiry</span>
-                            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-logo-gradient text-[#1D2D3D]">
+                            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-[#C8FF3C] text-[#120D2B] transition-transform group-hover:rotate-12">
                               <Send className="h-3.5 w-3.5 stroke-[2.5]" />
                             </span>
                           </>
@@ -460,10 +461,19 @@ export default function ContactSection({ preselectedService }) {
                 )}
               </div>
             </div>
-
-            <InstagramConnect />
           </motion.div>
         </div>
+
+        {/* Full-Width Live Instagram Posts Showcase */}
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={VIEWPORT_ONCE}
+          transition={{ duration: 0.5 }}
+          className="mt-14"
+        >
+          <InstagramConnect />
+        </motion.div>
       </div>
     </section>
   );

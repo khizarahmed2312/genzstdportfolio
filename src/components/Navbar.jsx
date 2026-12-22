@@ -68,33 +68,20 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'bg-[#F8F5E6]/95 backdrop-blur-md border-b border-[#1D2D3D]/10 shadow-sm py-3'
-          : 'bg-[#F8F5E6]/88 backdrop-blur-sm border-b border-transparent py-4'
+      className={`fixed inset-x-0 top-0 z-[60] transition-all duration-300 [transform:translateZ(0)] ${
+        scrolled || mobileOpen
+          ? 'bg-white border-b border-[#120D2B]/12 shadow-card py-2.5'
+          : 'bg-[#FAFAFF]/95 backdrop-blur-sm border-b border-transparent py-3.5'
       }`}
     >
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8 gap-4">
-        {/* Clean Logo Lockup */}
+        {/* Icon-Only Logo Mark */}
         <a
           href="#home"
-          className="group flex items-center gap-3 focus:outline-none min-w-0"
+          className="group flex items-center focus:outline-none shrink-0 transition-transform duration-300 hover:scale-105"
           aria-label="GenZ Studio Home"
         >
-          <GenZLogoMark
-            size="xs"
-            variant="seamless"
-            className="shrink-0 transition-transform duration-300 group-hover:scale-105"
-          />
-          <div className="flex flex-col leading-none min-w-0">
-            <span className="font-wordmark text-[1.08rem] sm:text-[1.18rem] font-extrabold tracking-[-0.025em] text-[#1D2D3D] truncate">
-              GENZ <span className="text-brand-gradient">STUDIO</span>
-            </span>
-            <span className="hidden sm:flex items-center gap-1 text-[9.5px] font-semibold uppercase tracking-[0.2em] mt-1">
-              <span className="text-[#1D2D3D]">MARKETING</span>
-              <span className="text-[#C81D77]">AGENCY</span>
-            </span>
-          </div>
+          <GenZLogoMark size="nav" />
         </a>
 
         {/* Streamlined Desktop Navigation */}
@@ -105,16 +92,18 @@ export default function Navbar() {
               <a
                 key={item.href}
                 href={item.href}
-                className={`relative text-[14px] font-medium tracking-[-0.005em] transition-colors py-1.5 group ${
-                  isActive ? 'text-[#1D2D3D] font-semibold' : 'text-[#1D2D3D]/72 hover:text-[#1D2D3D]'
+                className={`relative text-[14px] tracking-[-0.005em] transition-colors py-1.5 group ${
+                  isActive
+                    ? 'text-[#120D2B] font-semibold'
+                    : 'text-[#595373] font-medium hover:text-[#120D2B]'
                 }`}
               >
                 {item.label}
                 {isActive ? (
                   <motion.span
                     layoutId="nav-active-underline"
-                    transition={{ type: 'spring', stiffness: 360, damping: 32 }}
-                    className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-logo-gradient"
+                    transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                    className="absolute inset-x-0 bottom-0 h-[2.5px] rounded-full bg-logo-gradient"
                   />
                 ) : (
                   <span className="absolute inset-x-0 bottom-0 h-[2px] scale-x-0 rounded-full bg-logo-gradient transition-transform duration-300 origin-left group-hover:scale-x-100" />
@@ -131,7 +120,7 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GenZ Studio Instagram"
-            className="hidden md:inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#1D2D3D]/15 bg-[#FDFBF3] text-[#1D2D3D]/80 transition-colors hover:border-[#C81D77] hover:text-[#C81D77]"
+            className="hidden md:inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#120D2B]/12 bg-white text-[#120D2B]/80 transition-colors hover:border-[#ED3D9C] hover:text-[#ED3D9C]"
           >
             <Instagram className="h-4 w-4" />
           </a>
@@ -141,17 +130,17 @@ export default function Navbar() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GenZ Studio Facebook Page"
-            className="hidden md:inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#1D2D3D]/15 bg-[#FDFBF3] text-[#1D2D3D]/80 transition-colors hover:border-[#0263FF] hover:text-[#0263FF]"
+            className="hidden md:inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#120D2B]/12 bg-white text-[#120D2B]/80 transition-colors hover:border-[#7E3DF0] hover:text-[#7E3DF0]"
           >
             <FacebookIcon className="h-4 w-4" />
           </a>
 
           <a
             href="#contact"
-            className="hidden sm:inline-flex items-center gap-2 rounded-full bg-[#1D2D3D] pl-5 pr-2 py-1.5 text-[13.5px] font-semibold text-[#F8F5E6] shadow-card transition-all duration-300 hover:shadow-glow group"
+            className="hidden sm:inline-flex items-center gap-2.5 rounded-full bg-[#120D2B] pl-5 pr-1.5 py-1.5 text-[13.5px] font-semibold text-white shadow-card transition-all duration-300 hover:shadow-glow group"
           >
             <span>Let&apos;s Talk</span>
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-logo-gradient text-[#1D2D3D] transition-transform duration-300 group-hover:rotate-12">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#C8FF3C] text-[#120D2B] transition-transform duration-300 group-hover:rotate-12">
               <ArrowUpRight className="h-4 w-4 stroke-[2.5]" />
             </span>
           </a>
@@ -159,7 +148,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-full border border-[#1D2D3D]/18 bg-[#FDFBF3] text-[#1D2D3D]"
+            className="inline-flex lg:hidden h-10 w-10 items-center justify-center rounded-full border border-[#120D2B]/15 bg-white text-[#120D2B]"
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={mobileOpen}
           >
@@ -175,8 +164,8 @@ export default function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.22 }}
-            className="lg:hidden max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-[#1D2D3D]/10 bg-[#F8F5E6]"
+            transition={{ duration: 0.24 }}
+            className="lg:hidden max-h-[calc(100vh-4.5rem)] overflow-y-auto border-t border-[#120D2B]/10 bg-[#FAFAFF]"
           >
             <div className="mx-auto max-w-7xl px-4 py-5 space-y-1">
               {NAV_LINKS.map((item) => {
@@ -188,13 +177,13 @@ export default function Navbar() {
                     onClick={handleLinkClick}
                     className={`flex min-h-[44px] items-center justify-between rounded-xl px-4 py-2.5 text-[15px] font-medium transition-colors ${
                       isActive
-                        ? 'bg-[#1D2D3D] text-[#F8F5E6]'
-                        : 'text-[#1D2D3D] hover:bg-[#EFEAD6]/80'
+                        ? 'bg-[#120D2B] text-white'
+                        : 'text-[#120D2B] hover:bg-[#F3F0FA]'
                     }`}
                   >
                     <span>{item.label}</span>
                     <ArrowUpRight
-                      className={`h-4 w-4 ${isActive ? 'text-[#12FBDD]' : 'text-[#C81D77]'}`}
+                      className={`h-4 w-4 ${isActive ? 'text-[#C8FF3C]' : 'text-[#ED3D9C]'}`}
                     />
                   </a>
                 );
@@ -204,36 +193,36 @@ export default function Navbar() {
                 <a
                   href="#contact"
                   onClick={handleLinkClick}
-                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#1D2D3D] px-5 py-3 text-sm font-semibold text-[#F8F5E6]"
+                  className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#120D2B] px-5 py-3 text-sm font-semibold text-white"
                 >
                   Let&apos;s Talk
-                  <ArrowUpRight className="h-4 w-4 text-[#12FBDD]" />
+                  <ArrowUpRight className="h-4 w-4 text-[#C8FF3C]" />
                 </a>
 
                 <div className="grid grid-cols-3 gap-2">
                   <a
                     href={BRAND.emailLink}
-                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-[#1D2D3D]/18 bg-[#FDFBF3] px-2.5 py-2 text-xs font-semibold text-[#1D2D3D]"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-[#120D2B]/15 bg-white px-2.5 py-2 text-xs font-semibold text-[#120D2B]"
                   >
-                    <Mail className="h-4 w-4 text-[#0263FF]" />
+                    <Mail className="h-4 w-4 text-[#7E3DF0]" />
                     <span>Email</span>
                   </a>
                   <a
                     href={BRAND.instagramLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-[#1D2D3D]/18 bg-[#FDFBF3] px-2.5 py-2 text-xs font-semibold text-[#1D2D3D]"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-[#120D2B]/15 bg-white px-2.5 py-2 text-xs font-semibold text-[#120D2B]"
                   >
-                    <Instagram className="h-4 w-4 text-[#C81D77]" />
+                    <Instagram className="h-4 w-4 text-[#ED3D9C]" />
                     <span>Instagram</span>
                   </a>
                   <a
                     href={BRAND.facebookLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-[#1D2D3D]/18 bg-[#FDFBF3] px-2.5 py-2 text-xs font-semibold text-[#1D2D3D]"
+                    className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-full border border-[#120D2B]/15 bg-white px-2.5 py-2 text-xs font-semibold text-[#120D2B]"
                   >
-                    <FacebookIcon className="h-4 w-4 text-[#0263FF]" />
+                    <FacebookIcon className="h-4 w-4 text-[#7E3DF0]" />
                     <span>Facebook</span>
                   </a>
                 </div>
@@ -242,10 +231,11 @@ export default function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
+
       {/* Scroll Progress Hairline */}
       <motion.div
         style={{ scaleX }}
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-logo-gradient"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-[2.5px] origin-left bg-logo-gradient"
       />
     </header>
   );
